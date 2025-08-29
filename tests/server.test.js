@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createServer, resolveStaticPath } from '../src/server.js';
+import { createServer, resolveStaticPath, startServer } from '../src/server.js';
 import { PROFILE } from '../public/data/profile.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -60,5 +60,35 @@ test('HTTP server serves HTML shell, assets, ETag 304, health check, and rejects
     assert.equal(traversalStatus, 403);
   } finally {
     await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('startServer falls back to the next free port when allowPortFallback is enabled', async () => {
+  const blocker = createServer({ publicDir: PUBLIC_DIR });
+  await new Promise((resolve) => blocker.listen(0, '127.0.0.1', resolve));
+  const blockedPort = blocker.address().port;
+
+  let started;
+  try {
+    await assert.rejects(
+      startServer({ host: '127.0.0.1', port: blockedPort, allowPortFallback: false, publicDir: PUBLIC_DIR }),
+      { code: 'EADDRINUSE' }
+    );
+
+    started = await startServer({
+      host: '127.0.0.1',
+      port: blockedPort,
+      allowPortFallback: true,
+      publicDir: PUBLIC_DIR
+    });
+    assert.ok(started.port > blockedPort);
+
+    const res = await fetch(`http://127.0.0.1:${started.port}/api/health`);
+    assert.equal(res.status, 200);
+  } finally {
+    if (started) {
+      await new Promise((resolve) => started.server.close(resolve));
+    }
+    await new Promise((resolve) => blocker.close(resolve));
   }
 });

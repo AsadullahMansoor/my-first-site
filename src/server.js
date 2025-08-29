@@ -126,13 +126,78 @@ export function createServer({ publicDir = DEFAULT_PUBLIC_DIR } = {}) {
   });
 }
 
+const MAX_PORT_ATTEMPTS = 20;
+
+/**
+ * Starts the HTTP server, optionally falling back to consecutive ports when PORT is unset.
+ */
+export function startServer({
+  host = '127.0.0.1',
+  port = 3000,
+  allowPortFallback = true,
+  publicDir = DEFAULT_PUBLIC_DIR
+} = {}) {
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    return Promise.reject(new Error(`Invalid port: ${port}`));
+  }
+
+  const server = createServer({ publicDir });
+
+  return new Promise((resolve, reject) => {
+    let attempts = 0;
+
+    const tryListen = (candidatePort) => {
+      const onError = (err) => {
+        server.off('listening', onListening);
+        const canRetry =
+          err.code === 'EADDRINUSE' &&
+          allowPortFallback &&
+          candidatePort > 0 &&
+          candidatePort < 65535 &&
+          attempts < MAX_PORT_ATTEMPTS;
+
+        if (canRetry) {
+          attempts += 1;
+          const nextPort = candidatePort + 1;
+          console.warn(`Port ${candidatePort} is already in use; trying port ${nextPort}...`);
+          tryListen(nextPort);
+          return;
+        }
+        reject(err);
+      };
+
+      const onListening = () => {
+        server.off('error', onError);
+        const addr = server.address();
+        const boundPort = typeof addr === 'object' && addr ? addr.port : candidatePort;
+        resolve({ server, host, port: boundPort });
+      };
+
+      server.once('error', onError);
+      server.once('listening', onListening);
+      server.listen(candidatePort, host);
+    };
+
+    tryListen(port);
+  });
+}
+
 const isEntrypoint = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isEntrypoint) {
   const host = process.env.HOST || '127.0.0.1';
-  const port = Number(process.env.PORT || 3000);
-  const server = createServer();
+  const hasExplicitPort = process.env.PORT !== undefined && process.env.PORT !== '';
+  const port = hasExplicitPort ? Number(process.env.PORT) : 3000;
 
-  server.listen(port, host, () => {
-    console.log(`Personal site running at http://${host}:${port}`);
-  });
+  startServer({ host, port, allowPortFallback: !hasExplicitPort })
+    .then(({ host: boundHost, port: boundPort }) => {
+      console.log(`Personal site running at http://${boundHost}:${boundPort}`);
+    })
+    .catch((err) => {
+      if (err.code === 'EADDRINUSE') {
+        console.error(`Port ${port} is already in use. Run with another port, e.g. PORT=${port + 1} node src/server.js`);
+      } else {
+        console.error(`Failed to start server: ${err.message}`);
+      }
+      process.exit(1);
+    });
 }

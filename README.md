@@ -11,15 +11,25 @@ An editorial personal website built with zero external dependencies using semant
 
 ## Running Locally
 
-Requires **Node.js >= 18.18.0**.
+Requires **Node.js >= 18.18.0** (zero external dependencies; `npm` is optional).
 
 ```bash
+node src/server.js
+# Or, if you have npm installed:
 npm start
-# Open http://127.0.0.1:3000
+# Open the printed URL (default: http://127.0.0.1:3000; auto-increments if port 3000 is busy)
+```
+
+To force a specific port or host:
+
+```bash
+PORT=3001 node src/server.js
 ```
 
 ## Tests
 
 ```bash
+node --test tests/*.test.js
+# Or with npm:
 npm test
 ```
