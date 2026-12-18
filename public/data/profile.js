@@ -84,7 +84,7 @@ export const PROFILE = {
     entries: [
       {
         id: 'quiet-interfaces',
-        date: 'Oct 2025',
+        date: 'Mar 2025',
         readTime: '2 min read',
         title: 'Why quiet interfaces age better',
         excerpt: 'Trendy chrome fades in six months; legible hierarchy and fast feedback hold up for years.',
@@ -95,7 +95,7 @@ export const PROFILE = {
       },
       {
         id: 'understanding-the-stack',
-        date: 'Sep 2025',
+        date: 'Feb 2025',
         readTime: '2 min read',
         title: 'Building one layer deeper than you need',
         excerpt: 'Writing a small router or state store by hand changes how you use frameworks later.',
@@ -106,7 +106,7 @@ export const PROFILE = {
       },
       {
         id: 'speed-as-respect',
-        date: 'Aug 2025',
+        date: 'Jan 2025',
         readTime: '1 min read',
         title: 'Latency is part of the aesthetic',
         excerpt: 'Typography means less if the page stalls or blocks interaction for two seconds.',
