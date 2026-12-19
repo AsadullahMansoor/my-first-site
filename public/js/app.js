@@ -513,6 +513,82 @@ function registerShortcuts(copyBadgeRef) {
   });
 }
 
+const PROJECT_GRAPHICS = [
+  `<svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="24" y="24" width="76" height="72" rx="8" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5"/>
+    <circle cx="62" cy="52" r="10" stroke="var(--accent)" stroke-width="2"/>
+    <line x1="44" y1="76" x2="80" y2="76" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+    <path d="M100 60 H148" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="148" y="24" width="148" height="72" rx="8" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5"/>
+    <line x1="164" y1="44" x2="220" y2="44" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="164" y1="60" x2="274" y2="60" stroke="currentColor" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+    <line x1="164" y1="76" x2="250" y2="76" stroke="currentColor" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  `<svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="24" y="18" width="272" height="84" rx="8" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+    <circle cx="42" cy="34" r="3.5" fill="var(--accent)"/>
+    <circle cx="54" cy="34" r="3.5" fill="currentColor" fill-opacity="0.25"/>
+    <circle cx="66" cy="34" r="3.5" fill="currentColor" fill-opacity="0.25"/>
+    <line x1="24" y1="48" x2="296" y2="48" stroke="currentColor" stroke-opacity="0.14"/>
+    <line x1="42" y1="66" x2="136" y2="66" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="148" y1="66" x2="220" y2="66" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
+    <line x1="42" y1="82" x2="196" y2="82" stroke="currentColor" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  `<svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="28" y="22" width="80" height="76" rx="8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="120" y="22" width="80" height="76" rx="8" stroke="var(--accent)" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="212" y="22" width="80" height="76" rx="8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+    <circle cx="68" cy="60" r="14" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+    <circle cx="160" cy="60" r="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <circle cx="252" cy="60" r="14" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+  </svg>`
+];
+
+function buildProjects() {
+  const cards = PROFILE.projects.items.map((item, idx) => {
+    const preview = el('div', { className: 'project-preview' });
+    preview.innerHTML = PROJECT_GRAPHICS[idx % PROJECT_GRAPHICS.length];
+
+    return el(
+      'a',
+      {
+        className: 'project-card reveal',
+        href: item.href,
+        target: '_blank',
+        rel: 'noopener noreferrer'
+      },
+      preview,
+      el(
+        'div',
+        { className: 'project-card-head' },
+        el('span', { className: 'project-year mono' }, item.year),
+        el('span', { className: 'project-arrow', 'aria-hidden': 'true' }, '↗')
+      ),
+      el('h3', { className: 'project-title' }, item.title),
+      el('p', { className: 'project-summary' }, item.summary),
+      el('p', { className: 'project-outcome' }, item.outcome),
+      el(
+        'ul',
+        { className: 'project-tags' },
+        item.tools.map((tool) => el('li', {}, tool))
+      )
+    );
+  });
+
+  return el(
+    'section',
+    { id: 'projects', className: 'section container' },
+    el(
+      'div',
+      { className: 'section-head' },
+      el('span', { className: 'section-index mono' }, PROFILE.projects.index),
+      el('h2', { className: 'section-heading' }, PROFILE.projects.heading),
+      el('p', { className: 'section-intro' }, PROFILE.projects.intro)
+    ),
+    el('div', { className: 'projects-grid' }, cards)
+  );
+}
+
 function mount() {
   initPreferences();
 
@@ -530,6 +606,7 @@ function mount() {
       'main',
       { id: 'main-content' },
       buildHero(),
+      buildProjects(),
       buildPerspective(),
       buildCraft(),
       buildNotes()

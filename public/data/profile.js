@@ -16,20 +16,57 @@ export const PROFILE = {
     { label: 'Email', href: 'mailto:l240663@lhr.nu.edu.pk', external: false }
   ],
   hero: {
-    eyebrow: 'Personal Index · Vol. 01',
-    headlineTop: 'Software built with',
-    headlineAccent: 'restraint,',
-    headlineBottom: 'clarity, and pace.',
+    eyebrow: 'Asadullah Mansoor · Lahore',
+    headlineTop: 'I build backend systems',
+    headlineAccent: 'and fast web',
+    headlineBottom: 'interfaces.',
     lead:
-      'I study computer science in Lahore and spend most of my time building quiet tools, clean interfaces, and dependable backend systems from scratch.'
+      'I am a Computer Science student at FAST-NUCES in Lahore. I write Node.js, C++, and plain-JS tools—focusing on clean HTTP internals, predictable state, and interfaces that load fast.'
+  },
+  projects: {
+    index: '01 / Selected Work',
+    heading: 'Projects',
+    intro: 'A few things I have built recently. Click any card to view the repository or live build.',
+    items: [
+      {
+        title: 'Personal Site & Static Server',
+        year: '2025',
+        summary:
+          'Built a zero-dependency Node.js HTTP server and static portfolio from scratch to understand routing, caching headers, and clean DOM rendering without a framework.',
+        tools: ['Node.js', 'HTML/CSS', 'ES Modules'],
+        outcome: 'Serves static assets with ETag/cache headers and passes automated node:test checks.',
+        href: 'https://github.com/AsadullahMansoor',
+        imageAlt: '[TODO: Add screenshot of asadullah-site]'
+      },
+      {
+        title: '[TODO: Add your second project title]',
+        year: '2025',
+        summary:
+          '[TODO: Describe the problem you solved, what you built, and the outcome in 2-3 sentences.]',
+        tools: ['[TODO: Tool 1]', '[TODO: Tool 2]'],
+        outcome: '[TODO: Add concrete outcome or metric]',
+        href: 'https://github.com/AsadullahMansoor',
+        imageAlt: '[TODO: Add screenshot of project 2]'
+      },
+      {
+        title: '[TODO: Add your third project title]',
+        year: '2024',
+        summary:
+          '[TODO: Describe the problem you solved, what you built, and the outcome in 2-3 sentences.]',
+        tools: ['[TODO: Tool 1]', '[TODO: Tool 2]'],
+        outcome: '[TODO: Add concrete outcome or metric]',
+        href: 'https://github.com/AsadullahMansoor',
+        imageAlt: '[TODO: Add screenshot of project 3]'
+      }
+    ]
   },
   about: {
-    index: '01 / Perspective',
+    index: '02 / About',
     marginalia: 'Good software feels obvious only after the unnecessary parts are removed.',
-    heading: 'Less theatre, better fundamentals.',
+    heading: 'How I work.',
     paragraphs: [
-      'Most software gets slower and louder than it needs to be. I prefer small surfaces, honest typography, and codebases where you can trace a request from socket to pixel without losing the thread.',
-      'Right now I am focused on systems programming, web architecture without bloat, and interaction details that respond immediately to the person using them.'
+      'I like knowing how things work one layer below the abstraction—whether that means writing an HTTP router in Node.js, debugging memory layout in C++, or keeping a frontend free of unnecessary dependencies.',
+      'Right now I am focused on systems coursework at FAST-NUCES, backend architecture, and building small, dependable web tools.'
     ],
     facts: [
       { label: 'Based in', value: 'Lahore (UTC+5)' },

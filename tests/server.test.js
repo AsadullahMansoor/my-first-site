@@ -16,12 +16,12 @@ test('resolveStaticPath blocks directory traversal attempts', () => {
   assert.equal(resolveStaticPath(PUBLIC_DIR, '/css/tokens.css'), path.join(PUBLIC_DIR, 'css', 'tokens.css'));
 });
 
-test('profile config contains personal sections without project portfolio clutter', () => {
+test('profile config contains personal sections and projects', () => {
   assert.equal(PROFILE.name, 'Asadullah');
   assert.equal(PROFILE.email, 'l240663@lhr.nu.edu.pk');
+  assert.ok(Array.isArray(PROFILE.projects.items) && PROFILE.projects.items.length >= 1);
   assert.ok(Array.isArray(PROFILE.craft.disciplines) && PROFILE.craft.disciplines.length === 4);
   assert.ok(Array.isArray(PROFILE.notes.entries) && PROFILE.notes.entries.length >= 3);
-  assert.equal('projects' in PROFILE, false);
 });
 
 test('HTTP server serves HTML shell, assets, ETag 304, health check, and rejects traversal', async () => {
@@ -40,7 +40,7 @@ test('HTTP server serves HTML shell, assets, ETag 304, health check, and rejects
     assert.match(homeRes.headers.get('content-type') || '', /text\/html/);
     assert.equal(homeRes.headers.get('x-frame-options'), 'DENY');
     const html = await homeRes.text();
-    assert.match(html, /Asadullah — Personal Site/);
+    assert.match(html, /Asadullah Mansoor — Developer/);
 
     const etag = homeRes.headers.get('etag');
     assert.ok(etag);
