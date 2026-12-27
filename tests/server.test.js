@@ -47,6 +47,13 @@ test('HTTP server serves HTML shell, assets, ETag 304, health check, and rejects
     const cachedRes = await fetch(`${baseUrl}/`, { headers: { 'If-None-Match': etag } });
     assert.equal(cachedRes.status, 304);
 
+    for (const validator of [`"older", ${etag}`, `W/${etag}`, '*']) {
+      const conditionalRes = await fetch(`${baseUrl}/`, {
+        headers: { 'If-None-Match': validator }
+      });
+      assert.equal(conditionalRes.status, 304, `Expected 304 for ${validator}`);
+    }
+
     const missingRes = await fetch(`${baseUrl}/css/does-not-exist.css`);
     assert.equal(missingRes.status, 404);
 

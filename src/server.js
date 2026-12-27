@@ -58,6 +58,16 @@ export function resolveStaticPath(publicDir, requestPath) {
   return resolved;
 }
 
+function matchesIfNoneMatch(header, etag) {
+  if (typeof header !== 'string') {
+    return false;
+  }
+  return header.split(',').some((candidate) => {
+    const tag = candidate.trim();
+    return tag === '*' || tag.replace(/^W\//, '') === etag;
+  });
+}
+
 export function createServer({ publicDir = DEFAULT_PUBLIC_DIR } = {}) {
   const normalizedRoot = path.resolve(publicDir);
 
@@ -107,7 +117,7 @@ export function createServer({ publicDir = DEFAULT_PUBLIC_DIR } = {}) {
       const contentType = MIME_TYPES[ext] || 'application/octet-stream';
       const etag = `"${crypto.createHash('sha1').update(body).digest('hex')}"`;
 
-      if (req.headers['if-none-match'] === etag) {
+      if (matchesIfNoneMatch(req.headers['if-none-match'], etag)) {
         res.writeHead(304);
         res.end();
         return;
